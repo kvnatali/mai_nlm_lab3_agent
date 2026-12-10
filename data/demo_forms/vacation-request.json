@@ -1,0 +1,74 @@
+{
+  "label": "Заявка на отпуск",
+  "pluginId": "html-form",
+  "steps": [
+    {
+      "name": "main",
+      "label": "Параметры отпуска",
+      "components": [
+        {
+          "name": "employee",
+          "label": "Сотрудник",
+          "allowedComponentType": "input",
+          "readonly": true
+        },
+        {
+          "name": "startDate",
+          "label": "Дата начала",
+          "allowedComponentType": "date",
+          "required": true
+        },
+        {
+          "name": "endDate",
+          "label": "Дата окончания",
+          "allowedComponentType": "date",
+          "required": true,
+          "showIf": "context.main.startDate != null"
+        },
+        {
+          "name": "vacationKind",
+          "label": "Тип отпуска",
+          "allowedComponentType": "select",
+          "options": [
+            { "value": "annual", "label": "Ежегодный оплачиваемый" },
+            { "value": "unpaid", "label": "Без сохранения зарплаты" },
+            { "value": "study", "label": "Учебный" }
+          ]
+        },
+        {
+          "name": "studyPlace",
+          "label": "Учебное заведение",
+          "allowedComponentType": "input",
+          "showIf": "context.main.vacationKind == 'study'"
+        },
+        {
+          "name": "comment",
+          "label": "Комментарий",
+          "allowedComponentType": "textarea"
+        }
+      ],
+      "componentsConditions": {
+        "studyPlace": "context.main.vacationKind == 'study'"
+      }
+    },
+    {
+      "name": "approval",
+      "label": "Согласование",
+      "components": [
+        {
+          "name": "substitute",
+          "label": "Замещающий сотрудник",
+          "allowedComponentType": "input",
+          "showIf": "context.main.vacationKind != 'unpaid'"
+        }
+      ]
+    }
+  ],
+  "targets": {
+    "initiator": "employee",
+    "documentType": "vacation-request"
+  },
+  "onFormChange": {
+    "script": "if (context.main.vacationKind === 'unpaid') { context.main.studyPlace = null; }"
+  }
+}

@@ -1,0 +1,20 @@
+# Ядро: конфиг и слой БД
+SQLAlchemy>=2.0,<3
+psycopg2-binary>=2.9
+python-dotenv>=1.0
+
+# Агент и UI
+openai>=1.50
+streamlit>=1.40
+
+# MCP-сервер (FastMCP переименован в MCPServer начиная с mcp 2.x)
+mcp>=2,<3
+
+# Проверка синтаксиса JS в конфигах форм
+esprima>=4.0
+
+# Валидация конфигов форм
+jsonschema>=4.22
+
+# Тесты
+pytest>=8.0

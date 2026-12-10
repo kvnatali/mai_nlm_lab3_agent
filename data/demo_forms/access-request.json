@@ -1,0 +1,71 @@
+{
+  "label": "Заявка на доступ к системе",
+  "pluginId": "html-form",
+  "steps": [
+    {
+      "name": "access",
+      "label": "Параметры доступа",
+      "components": [
+        {
+          "name": "system",
+          "label": "Система",
+          "allowedComponentType": "select",
+          "required": true,
+          "options": [
+            { "value": "crm", "label": "CRM (демо)" },
+            { "value": "hr", "label": "HR-портал (демо)" },
+            { "value": "wiki", "label": "Вики (демо)" }
+          ]
+        },
+        {
+          "name": "role",
+          "label": "Роль",
+          "allowedComponentType": "select",
+          "required": true,
+          "options": [
+            { "value": "reader", "label": "Чтение" },
+            { "value": "editor", "label": "Редактирование" },
+            { "value": "admin", "label": "Администратор" }
+          ]
+        },
+        {
+          "name": "adminJustification",
+          "label": "Обоснование административного доступа",
+          "allowedComponentType": "textarea",
+          "required": true,
+          "showIf": "context.access.role == 'admin'"
+        },
+        {
+          "name": "periodDays",
+          "label": "Срок доступа, дней",
+          "allowedComponentType": "number",
+          "defaultValue": 30
+        }
+      ],
+      "componentsConditions": {
+        "adminJustification": "context.access.role === 'admin'"
+      }
+    },
+    {
+      "name": "justification",
+      "label": "Обоснование",
+      "components": [
+        {
+          "name": "businessNeed",
+          "label": "Потребность",
+          "allowedComponentType": "textarea",
+          "required": true,
+          "contextMapper": "context.access.system + ' / ' + context.access.role"
+        }
+      ]
+    }
+  ],
+  "targets": {
+    "initiator": "employee",
+    "documentType": "access-request",
+    "approvalGroup": "information-security"
+  },
+  "onFormChange": {
+    "script": "const role = context.access.role; if (role !== 'admin') { context.access.adminJustification = null; }"
+  }
+}
